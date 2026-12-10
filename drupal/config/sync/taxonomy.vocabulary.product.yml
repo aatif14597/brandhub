@@ -1,0 +1,9 @@
+uuid: 2f256854-235c-4894-b417-b2af7f8cb7bc
+langcode: en
+status: true
+dependencies: {  }
+name: Product
+vid: product
+description: 'BrandHub Core'
+weight: 0
+new_revision: false

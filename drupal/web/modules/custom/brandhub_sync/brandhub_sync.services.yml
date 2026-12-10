@@ -1,0 +1,29 @@
+services:
+  logger.channel.brandhub_sync:
+    parent: logger.channel_base
+    arguments: ['brandhub_sync']
+
+  brandhub_sync.moderation_evaluator:
+    class: Drupal\brandhub_sync\Service\ModerationEvaluator
+
+  brandhub_sync.node_mapper:
+    class: Drupal\brandhub_sync\Service\NodeMapper
+    arguments: ['@file_url_generator']
+
+  brandhub_sync.sqs_publisher:
+    class: Drupal\brandhub_sync\Service\SqsPublisher
+    arguments: ['@logger.channel.brandhub_sync']
+
+  Drupal\brandhub_sync\Contract\PublisherInterface:
+    alias: brandhub_sync.sqs_publisher
+
+  brandhub_sync.sync_manager:
+    class: Drupal\brandhub_sync\Service\SyncManager
+    arguments:
+      - '@brandhub_sync.moderation_evaluator'
+      - '@brandhub_sync.node_mapper'
+      - '@Drupal\brandhub_sync\Contract\PublisherInterface'
+      - '@entity_type.manager'
+
+  Drupal\brandhub_sync\Service\SyncManager:
+    alias: brandhub_sync.sync_manager

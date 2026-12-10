@@ -1,0 +1,19 @@
+# Environment secrets (never commit)
+.env
+compose/.env
+
+# Composer & CMS core/contrib/vendor (never commit)
+drupal/vendor/
+drupal/web/core/
+drupal/web/modules/contrib/
+drupal/web/themes/contrib/
+drupal/web/profiles/contrib/
+drupal/web/libraries/
+
+# Uploaded media & local overrides
+drupal/web/sites/*/files/
+drupal/web/sites/*/private/
+drupal/web/sites/*/settings.local.php
+drupal/web/sites/simpletest/
+*.sql
+*.sql.gz

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="web/core/tests/bootstrap.php" colors="true"
+         beStrictAboutTestsThatDoNotTestAnything="true"
+         beStrictAboutOutputDuringTests="true"
+         beStrictAboutChangesToGlobalState="true"
+         failOnWarning="true"
+         cacheResult="false">
+  <php>
+    <ini name="error_reporting" value="32767"/>
+    <ini name="memory_limit" value="-1"/>
+    <env name="SIMPLETEST_BASE_URL" value="http://localhost"/>
+    <env name="SIMPLETEST_DB" value="mysql://drupal:drupal@db/drupal"/>
+    <env name="BROWSERTEST_OUTPUT_DIRECTORY" value="/tmp/browsertest_output"/>
+    <env name="SQS_CONTENT_QUEUE_URL" value="" force="true"/>
+    <env name="SYMFONY_DEPRECATIONS_HELPER" value="disabled"/>
+  </php>
+  <testsuites>
+    <testsuite name="brandhub-kernel">
+      <directory>web/modules/custom/brandhub_sync/tests/src/Kernel</directory>
+    </testsuite>
+    <testsuite name="brandhub-functional">
+      <directory>web/modules/custom/brandhub_sync/tests/src/Functional</directory>
+    </testsuite>
+  </testsuites>
+</phpunit>

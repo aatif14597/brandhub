@@ -1,0 +1,14 @@
+uuid: 1810dd25-b5f2-4fa2-8ace-8f2c44ebc033
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.publisher
+  module:
+    - user
+id: user_add_role_action.publisher
+label: 'Add the Publisher role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: publisher

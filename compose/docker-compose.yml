@@ -1,0 +1,47 @@
+services:
+  db:
+    image: mariadb:10.11
+    env_file:
+      - .env
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  drupal:
+    build:
+      context: ../drupal
+      dockerfile: ../compose/drupal.Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "8080:80"
+    volumes:
+      - ../drupal:/var/www/html
+      - drupal_vendor:/var/www/html/vendor
+      - drupal_core:/var/www/html/web/core
+    depends_on:
+      db:
+        condition: service_healthy
+
+  localstack:
+    image: localstack/localstack:3
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3,sqs,dynamodb,ses
+      - DEFAULT_REGION=us-east-1
+  adminer:
+    image: adminer:latest
+    ports:
+      - "8081:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  db_data:
+  drupal_vendor:
+  drupal_core:

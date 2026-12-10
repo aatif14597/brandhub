@@ -1,0 +1,9 @@
+uuid: 2a876344-8772-450d-b10a-7e2ccb8b6c9b
+langcode: en
+status: true
+dependencies: {  }
+name: Topic
+vid: topic
+description: 'Knowledge base topics'
+weight: 0
+new_revision: false

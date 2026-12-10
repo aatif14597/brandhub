@@ -1,0 +1,10 @@
+name: BrandHub Sync
+type: module
+description: Maps Product, Article, and FAQ nodes to the BrandHub unified schema and publishes change events to AWS SQS.
+package: BrandHub
+core_version_requirement: ^10 || ^11
+dependencies:
+  - drupal:node
+  - drupal:taxonomy
+  - drupal:media
+  - drupal:content_moderation
